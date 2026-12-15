@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Date Safety Vibe Checker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Date Safety Vibe Checker</h1>
+    <p class="status-banner">Scaffold only: nothing works with real data yet.</p>
+  </header>
+
+  <nav class="steps" aria-label="Steps">
+    <button type="button" class="step-tab active" data-step="search">1. Search</button>
+    <button type="button" class="step-tab" data-step="pick">2. Pick</button>
+    <button type="button" class="step-tab" data-step="scan">3. Scan</button>
+    <button type="button" class="step-tab" data-step="report">4. Report</button>
+  </nav>
+
+  <main>
+    <!-- FCRA notice: always visible -->
+    <aside class="notice" role="note">
+      <strong>Not for hiring, housing, credit, insurance or tenant decisions.</strong>
+      This tool is not a consumer report under the Fair Credit Reporting Act (FCRA) and must not be
+      used for any FCRA-covered purpose. Findings are concerning indicators for human review,
+      never a prediction. <a href="../DISCLAIMER.md">Read the full disclaimer</a>.
+    </aside>
+
+    <!-- 1. SEARCH -->
+    <section id="step-search" class="step">
+      <h2>Search</h2>
+      <form id="search-form" novalidate autocomplete="off">
+        <div class="grid">
+          <label>
+            First name <span class="req" aria-hidden="true">*</span>
+            <input id="first-name" name="first_name" type="text" required>
+          </label>
+          <label>
+            Last name <span class="req" aria-hidden="true">*</span>
+            <input id="last-name" name="last_name" type="text" required>
+          </label>
+        </div>
+
+        <label class="typeahead-wrap">
+          Location <span class="req" aria-hidden="true">*</span>
+          <input id="location" name="location" type="text" role="combobox"
+                 aria-autocomplete="list" aria-expanded="false" aria-controls="location-list"
+                 placeholder="Start typing a city, county or state (3+ letters)" required>
+          <ul id="location-list" class="typeahead-list" role="listbox" hidden></ul>
+        </label>
+        <p id="location-chosen" class="hint" aria-live="polite">No location selected.</p>
+        <!-- Stored place from the geocoder: id + coordinates -->
+        <input type="hidden" id="place-id" name="place_id">
+        <input type="hidden" id="place-lat" name="lat">
+        <input type="hidden" id="place-lon" name="lon">
+        <p class="hint">Location data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></p>
+
+        <fieldset>
+          <legend>Optional</legend>
+          <div class="grid">
+            <label>City <input id="city" name="city" type="text"></label>
+            <label>Approximate age <input id="age" name="approx_age" type="number" min="18" max="120" inputmode="numeric"></label>
+            <label>Phone <input id="phone" name="phone" type="tel"></label>
+          </div>
+        </fieldset>
+
+        <label>
+          Reason for search <span class="req" aria-hidden="true">*</span>
+          <textarea id="reason" name="reason" rows="2" required
+                    placeholder="Why are you running this check? (logged to deter misuse)"></textarea>
+        </label>
+
+        <label class="checkbox">
+          <input id="fcra-ack" name="fcra_ack" type="checkbox" required>
+          I understand this is not a consumer report and I will not use it for employment, housing,
+          credit, insurance, tenant screening or any other FCRA-covered purpose.
+        </label>
+
+        <p id="form-errors" class="errors" role="alert" hidden></p>
+        <button type="submit" class="primary">Search</button>
+      </form>
+    </section>
+
+    <!-- 2. PICK -->
+    <section id="step-pick" class="step" hidden>
+      <h2>Pick the right person</h2>
+      <p>Candidate profiles matching your search will appear here, each with the person's main
+         profile picture. Confirm the right person before anything is scanned.</p>
+      <div class="cards" aria-label="Candidate profiles">
+        <!-- Empty placeholder cards: no people, no data -->
+        <article class="card empty">
+          <div class="avatar" aria-hidden="true"></div>
+          <p class="empty-label">No data yet</p>
+        </article>
+        <article class="card empty">
+          <div class="avatar" aria-hidden="true"></div>
+          <p class="empty-label">No data yet</p>
+        </article>
+        <article class="card empty">
+          <div class="avatar" aria-hidden="true"></div>
+          <p class="empty-label">No data yet</p>
+        </article>
+      </div>
+      <p class="empty-state">No candidates yet. Candidate search is not implemented.</p>
+      <button type="button" class="secondary" disabled>None of these is the right person</button>
+    </section>
+
+    <!-- 3. SCAN -->
+    <section id="step-scan" class="step" hidden>
+      <h2>Scan</h2>
+      <p>For the confirmed person only, publicly available info and posts will be gathered into a
+         background summary. Only the confirmed person is scanned.</p>
+      <div class="panel">
+        <h3>Background summary</h3>
+        <p class="empty-state">No data yet. Scanning is not implemented.</p>
+      </div>
+      <div class="panel">
+        <h3>Sources checked</h3>
+        <p class="empty-state">No sources queried yet.</p>
+      </div>
+    </section>
+
+    <!-- 4. REPORT -->
+    <section id="step-report" class="step" hidden>
+      <h2>Report</h2>
+      <div class="banner" role="note">
+        <strong>Evidence for human review.</strong> This report lists concerning indicators with the
+        actual public posts or records as evidence. It is <strong>not a prediction score</strong>.
+        Pattern matching against past attackers produces many false positives, and the U.S. Secret
+        Service notes there is no attacker profile. Review every item in context yourself.
+      </div>
+      <div class="panel"><h3>Posting tempo and bursts</h3><p class="empty-state">No data yet.</p></div>
+      <div class="panel"><h3>Content</h3><p class="empty-state">No data yet.</p></div>
+      <div class="panel"><h3>Audience</h3><p class="empty-state">No data yet.</p></div>
+      <div class="panel"><h3>Leakage (hints of planned violence)</h3><p class="empty-state">No data yet.</p></div>
+      <div class="panel"><h3>Text and audio comparison with documented pre-attack posts</h3><p class="empty-state">No data yet. No reference posts are loaded.</p></div>
+      <div class="panel"><h3>Public records</h3><p class="empty-state">No data yet. Public-records sources are pending research.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Free and no sign-in. Real public data only; unverified items are labeled.
+       Opt-out: [opt-out contact to be added].</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

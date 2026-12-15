@@ -1,0 +1,134 @@
+# Planned data sources for Date Safety Vibe Checker.
+# Status: planning only. Nothing is integrated yet.
+# status values:
+#   usable          - free and usable as planned
+#   limited         - usable with notable limits
+#   approval_needed - requires the platform's approval first
+#   paid            - costs money (flagged)
+#   not_usable      - closed to apps like this or terms forbid this use
+#   unverified      - not yet researched/confirmed
+# Facts below come from each platform's official docs as checked on 2026-12-15
+# unless marked unverified. Re-check before integrating; limits change.
+
+social_media:
+  - name: Bluesky public API
+    url: https://docs.bsky.app/docs/api-directory
+    cost: free
+    auth: none required for public read endpoints
+    capabilities: [account search by name, profile pictures, public posts]
+    limits: no location filter
+    status: usable
+    notes: Best free starting point. Tested live on 2026-12-15.
+
+  - name: Mastodon API
+    url: https://docs.joinmastodon.org/methods/search/
+    cost: free
+    auth: public endpoints vary by server
+    capabilities: [account search, public posts]
+    limits: per server; each server only searches accounts it knows about; about 300 requests per 5 minutes per IP
+    status: limited
+
+  - name: YouTube Data API v3
+    url: https://developers.google.com/youtube/v3/determine_quota_cost
+    cost: free quota
+    auth: API key
+    capabilities: [channel/video search]
+    limits: 100 search.list calls per day (free default); weak on location; no access to captions of other people's videos
+    status: limited
+
+  - name: Reddit API
+    url: https://support.reddithelp.com/hc/en-us/articles/42728983564564-Responsible-Builder-Policy
+    cost: free
+    auth: OAuth after approval
+    capabilities: [public posts and comments by username]
+    limits: access requires Reddit approval; no monetized use
+    status: approval_needed
+
+  - name: X API
+    url: https://docs.x.com/x-api/getting-started/pricing
+    cost: "COST FLAGGED: pay-per-use, about $0.005 per post read and $0.010 per user read; no free tier"
+    auth: developer account, paid
+    capabilities: [user lookup, posts]
+    limits: no location filter; developer rules restrict profiling/monitoring users without consent and linking an X account to a person found elsewhere
+    status: paid
+
+  - name: Meta (Facebook, Instagram, Threads)
+    cost: n/a
+    capabilities: []
+    limits: no free official way for an app like this to look up arbitrary people or read strangers' profiles; research programs are for approved academic/nonprofit researchers
+    status: not_usable
+
+  - name: LinkedIn
+    cost: n/a
+    capabilities: []
+    limits: no free official API for looking up arbitrary members
+    status: not_usable
+
+  - name: Discord
+    cost: n/a
+    capabilities: []
+    limits: no public people search; developer terms forbid profiling users
+    status: not_usable
+
+  - name: TikTok
+    cost: n/a
+    capabilities: []
+    limits: research access is for approved researchers only
+    status: not_usable
+
+  - name: Snapchat
+    cost: n/a
+    capabilities: []
+    limits: no free official API for looking up arbitrary people
+    status: not_usable
+
+web_search:
+  - name: Brave Search API
+    url: https://brave.com/search/api/
+    cost: "COST FLAGGED: about $5 of free credit per month (roughly 1,000 searches); requires a card on file"
+    capabilities: [find public profile URLs by name]
+    limits: terms restrict storing/retaining results
+    status: limited
+
+geocoding:
+  - name: Photon (komoot)
+    url: https://photon.komoot.io/
+    cost: free, no API key
+    capabilities: [location type-ahead, place id via OSM type/id, lat/lon]
+    limits: public instance is fair-use; debounce requests; attribute OpenStreetMap contributors
+    status: usable
+
+  - name: OpenStreetMap Nominatim
+    url: https://operations.osmfoundation.org/policies/nominatim/
+    cost: free, no API key
+    capabilities: [location search, OSM id, lat/lon]
+    limits: max 1 request per second; identifying User-Agent or Referer required; no bulk use; call from backend
+    status: usable
+
+# Arrest and criminal-record public data.
+# Pending research: none of these has been verified for access method, terms,
+# cost or FCRA implications. Do not integrate until researched and approved.
+public_records:
+  status: pending research
+  notes: >
+    Arrest records are not convictions. Identity matching by name alone is
+    unreliable. Any record shown must link to its official source and be
+    labeled unverified if it cannot be confirmed. The FCRA notice applies.
+  sources:
+    - name: County clerk / court case search portals
+      coverage: varies by county and state
+      status: unverified
+    - name: State sex offender registries
+      coverage: varies by state
+      status: unverified
+    - name: NSOPW (Dru Sjodin National Sex Offender Public Website)
+      url: https://www.nsopw.gov/
+      status: unverified
+    - name: FBI Crime Data Explorer
+      url: https://cde.ucr.cjis.gov/
+      coverage: aggregate crime statistics only; no individual records
+      status: unverified
+    - name: CourtListener (Free Law Project)
+      url: https://www.courtlistener.com/
+      coverage: court opinions and dockets; coverage varies
+      status: unverified
