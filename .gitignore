@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.ruff_cache/
 
 # Environment / secrets
 .env
@@ -16,4 +17,8 @@ venv/
 
 # Local data (never commit collected personal data)
 data/
+*.db
 *.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm

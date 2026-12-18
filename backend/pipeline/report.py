@@ -4,8 +4,6 @@ from __future__ import annotations
 
 from typing import Any
 
-from . import audience, comparison, content, leakage, tempo
-
 
 def build_report(scan_result: dict[str, Any]) -> dict[str, Any]:
     """Run tempo, content, audience, leakage and comparison in a fixed order.
